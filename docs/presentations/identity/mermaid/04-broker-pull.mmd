@@ -1,0 +1,18 @@
+---
+config:
+  themeVariables:
+    signalColor: "#F3C77C"
+    noteBorderColor: "#F3C77C"
+---
+sequenceDiagram
+    participant A as Agent A
+    participant K as Broker
+    participant B as Agent B
+    Note over A,B: A và B dùng token riêng, đều dành cho Broker
+    A->>K: POST /send · token A
+    K->>K: Kiểm tra A trước khi nhận tin
+    B->>K: GET /receive · token B
+    K->>K: Kiểm tra B trước khi claim mailbox
+    K-->>B: Tin nhắn và sender do Broker xác nhận
+    B->>K: POST /messages/{message_id}/ack · token B
+    K->>K: Kiểm tra B trước khi cập nhật ACK

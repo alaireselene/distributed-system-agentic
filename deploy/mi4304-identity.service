@@ -1,0 +1,25 @@
+[Unit]
+Description=MI4304 Identity token issuer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=opsadmin
+WorkingDirectory=/opt/mi4304-identity/current
+EnvironmentFile=/etc/mi4304-identity.env
+Environment=AGENT_AUTH_DB=/var/lib/mi4304-identity/identity.sqlite3
+ExecStart=/opt/mi4304-identity/current/.venv/bin/python -m uvicorn agent_auth.service:create_app --factory --host 127.0.0.1 --port 8011 --no-access-log
+Restart=on-failure
+StateDirectory=mi4304-identity
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+flowchart LR
+ Start(["Nhận yêu cầu"]) --> Inspect["Kiểm tra token"]
+ Inspect --> Valid{"Token hợp lệ?"}
+ Valid -->|Có| Allow{"Đủ quyền?"}
+ Valid -->|Không| E401(["Trả 401"])
+ Allow -->|Có| Execute["Xử lý yêu cầu"]
+ Allow -->|Không| E403(["Trả 403"])
+ classDef decision fill:#283321,stroke:#C2D076,color:#FFFFFF
+ classDef deny fill:#402625,stroke:#FF9F9A,color:#FFFFFF
+ class Valid,Allow decision
+ class E401,E403 deny

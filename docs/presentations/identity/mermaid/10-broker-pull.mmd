@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant A as Agent A
+ participant Q as Broker
+ participant B as Agent B
+ Note over A,B: A và B dùng token riêng để gọi Broker
+ A->>Q: POST /send
+ Note right of Q: Xác minh A rồi ghi nhận người gửi
+ B->>Q: GET /receive
+ Note right of Q: Chỉ cho B lấy tin gửi đến B
+ Q-->>B: Giao tin kèm danh tính người gửi
+ B->>Q: POST /messages/{message_id}/ack
+ Note right of Q: Chỉ người nhận được xác nhận đã nhận

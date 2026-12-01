@@ -1,0 +1,9 @@
+sequenceDiagram
+ participant O as Quản trị viên
+ participant A as Agent
+ participant I as Identity
+ O->>I: Đăng ký agent và cấp quyền
+ O-->>A: Cấp thông tin xác thực riêng
+ A->>I: Xin token cho dịch vụ và quyền cần dùng
+ Note right of I: Kiểm tra secret và quyền agent xin
+ I-->>A: Cấp JWT ngắn hạn

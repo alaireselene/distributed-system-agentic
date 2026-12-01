@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant A as Agent A
+ participant R as Registry
+ participant I as Identity
+ participant B as Agent B
+ A->>R: Tìm agent có năng lực cần thiết
+ R-->>A: Agent Card và endpoint của B
+ A->>I: Xin token để gọi B
+ I-->>A: Cấp JWT dành cho B
+ A->>B: Gửi yêu cầu HTTPS kèm JWT
+ Note right of B: Kiểm tra token rồi xét quyền
+ B-->>A: Trả kết quả

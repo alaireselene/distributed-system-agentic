@@ -119,3 +119,30 @@ Instructor nhận `200` với actor `instructor`. Student nhận `403 insufficie
 | Task API trả `503` | Đường từ Task API đến JWKS và tập khóa có dùng được hay không |
 
 Khi dùng môi trường chung, cấu hình HTTPS và dùng secret riêng của môi trường đó.
+
+## 5. Trình chiếu demo bằng ba terminal
+
+Nếu đã cài Kwi và hoàn tất mục 1, chạy lệnh sau ở thư mục repo để mở cả ba cửa sổ. Lệnh tạo secret mới cho mỗi lần chạy và tự chọn cổng loopback còn trống.
+
+```bash
+bash scripts/demo-kwi.sh
+```
+
+Nếu mở terminal thủ công, kích hoạt `.venv` trong cả ba. Tạo secret demo theo mục 2 rồi nạp cùng `.env.local` vào terminal Identity và Client bằng ba dòng `set -a`, `source .env.local`, `set +a`.
+
+| Cửa sổ | Lệnh | Bảng log cho thấy |
+|---|---|---|
+| Identity Server | `python -m agent_auth.present identity` | Client nào được cấp token, scope được cấp và lúc Resource tải khóa công khai |
+| Resource Server | `python -m agent_auth.present resource` | Yêu cầu giao việc được chấp nhận hay bị từ chối, kèm lý do |
+| Client | `python -m agent_auth.present client` | Trình tự xin token, gọi API và nhận kết quả |
+
+Nhấn Enter trong Client để chạy từng ca. Dò cùng mã `R01` đến `R04` ở ba cửa sổ. Dòng `GET JWKS` cho thấy Resource lấy khóa công khai từ Identity để kiểm tra chữ ký. Các yêu cầu sau dùng khóa trong cache.
+
+| Ca | Kịch bản | HTTP từ Resource |
+|---|---|---|
+| `R01` | Instructor có quyền giao việc | `200` |
+| `R02` | Student có token hợp lệ nhưng chỉ có quyền đọc | `403` |
+| `R03` | Instructor gửi token cấp cho API khác | `401` |
+| `R04` | Instructor đợi token hết hạn rồi gửi | `401` |
+
+Token của bản trình chiếu có hạn 6 giây để có thể quan sát ca `R04` ngay tại lớp. Thêm `--auto` vào lệnh Client để chạy liền bốn ca. Nếu cổng mặc định 8001 hoặc 8002 đang bận, thêm cùng một cặp `--identity-port` và `--resource-port` vào cả ba lệnh.

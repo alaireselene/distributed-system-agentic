@@ -1,0 +1,7 @@
+flowchart LR
+ A["09:00 · Cấp token<br/>JWT có task:issue"] --> B["09:01 · Bỏ quyền<br/>Token mới bỏ quyền đó"]
+ B --> C["09:01–09:05<br/>Agent vẫn có thể dùng token cũ"]
+ C --> D["09:05 · Hết hạn<br/>API trả 401"]
+ B -.->|"Nếu cần chặn sớm"| E["Gửi danh sách token bị chặn<br/>hoặc hỏi Identity khi nhận yêu cầu"]
+ classDef attention fill:#3A3021,stroke:#F3C77C,color:#FFFFFF
+ class C,E attention

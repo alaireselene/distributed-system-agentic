@@ -1,0 +1,7 @@
+flowchart LR
+ P["1 · Công bố khóa mới<br/>JWKS có khóa cũ và khóa mới"] -->
+ S["2 · Đợi API tải khóa mới<br/>Rồi ký JWT bằng khóa mới"] -->
+ K["3 · Giữ khóa cũ<br/>Để API kiểm tra token còn hạn"] -->
+ R["4 · Gỡ khóa cũ<br/>Sau khi token cũ hết hạn"]
+ classDef focus fill:#283321,stroke:#C2D076,color:#FFFFFF
+ class P,S,K,R focus

@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph LOCAL["ĐÃ CHẠY LOCAL · ĐƯỜNG NÉT LIỀN"]
+        direction LR
+        A["Agent gọi"] --> I["Identity<br/>Cấp token"]
+        A --> T["Task API mẫu<br/>Xác minh token<br/>và thực thi quyền"]
+        I -->|JWKS| T
+    end
+    subgraph PLAN["DỰ KIẾN TÍCH HỢP · ĐƯỜNG NÉT ĐỨT"]
+        direction LR
+        S["Agent A"] -.-> R["Registry<br/>Tìm agent"]
+        S -.-> B["Broker<br/>Giao tin"] -.-> D["Agent B"]
+    end
+    LOCAL ~~~ PLAN
+    classDef issuer fill:#283321,stroke:#C2D076,stroke-width:3px,color:#FFFFFF
+    classDef proposed fill:#212D25,stroke:#F3C77C,stroke-width:2px,stroke-dasharray:6 4,color:#FFFFFF
+    class I issuer
+    class S,R,B,D proposed
+    style PLAN stroke:#F3C77C,stroke-dasharray:6 4
+    linkStyle 3,4,5 stroke:#F3C77C

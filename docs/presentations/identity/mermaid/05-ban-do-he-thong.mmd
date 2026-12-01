@@ -1,0 +1,30 @@
+flowchart LR
+ subgraph Caller["Agent A"]
+   Start(( )) --> Token("Xin token<br/>cho Broker")
+   Token --> Find("Tra cứu agent đích")
+   Find --> Send("Gửi yêu cầu<br/>kèm token")
+ end
+
+ subgraph Delivery["Broker"]
+   Check("Kiểm tra token<br/>và quyền gửi")
+   Check --> Deliver("Giao tin")
+ end
+
+ subgraph Receiver["Agent B"]
+   Work("Xét quyền<br/>rồi xử lý")
+   Work --> Reply("Trả kết quả") --> End(( ))
+ end
+
+ Send --> Check
+ Deliver --> Work
+ Identity["Identity cấp token"]
+ Registry["Registry trả Agent Card"]
+ Pending["Cách giao tin chờ nhóm Broker xác nhận"]
+ Token -.- Identity
+ Find -.- Registry
+ Deliver -.- Pending
+
+ classDef note fill:#3A3021,stroke:#F3C77C,stroke-dasharray:4 3,color:#FFFFFF
+ classDef marker fill:#C2D076,stroke:#C2D076
+ class Identity,Registry,Pending note
+ class Start,End marker

@@ -30,9 +30,12 @@ Khi cần chạy hai dịch vụ ở hai tiến trình riêng, dùng `python -m 
 
 | Nếu cần | Đọc |
 |---|---|
+| Hướng dẫn gọn cho **Team Infra** (Registry, Broker, Observability) | [Hướng dẫn cho Team Infra](docs/infra-guide.md) |
+| Hướng dẫn gọn cho **Các nhóm Agent** (đăng ký, xin token, gửi/pull/ACK) | [Hướng dẫn cho Các nhóm Agent](docs/agent-team-guide.md) |
 | Hiểu agent xin token thế nào, API trả lỗi gì và điều gì xảy ra khi Identity ngừng chạy | [Kiến trúc và hợp đồng HTTP](docs/architecture.md) |
 | Tìm nơi bắt đầu trong code, xem phần việc của từng người và checklist mở PR | [Bàn giao cho nhóm](docs/handoff.md) |
 | Biết Registry và Broker đang xử lý những gì ở bản mã đã đọc | [Đối chiếu mã nguồn hai nhóm](docs/integration-audit.md) |
+| Cấp credential, deploy hoặc vận hành issuer | [Vận hành Identity trên IRIS](docs/iris-deployment.md) |
 | Giao một phần việc trong repo cho AI agent | [Hướng dẫn đóng góp](AGENTS.md) |
 
 Ca nghiệm thu đề xuất là gửi công việc qua Broker. Nhóm cần xác nhận cách giao tin với Broker, cách gắn danh tính với Agent Card với Registry và cách nối `trace_id` / `message_id` với Observability. Trước khi thử chung, thống nhất issuer HTTPS, cách giao secret và nơi giữ khóa ký. [Chi tiết tích hợp](docs/architecture.md)

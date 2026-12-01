@@ -1,0 +1,25 @@
+flowchart LR
+ Start(( )) --> Request
+
+ subgraph Before["Trước khi agent gọi API"]
+   Policy("Chủ dịch vụ<br/>Quy định scope cho từng thao tác")
+   Grant("Identity<br/>Gán scope theo vai trò hoặc nhóm")
+   Policy --> Grant
+ end
+
+ subgraph Runtime["Khi agent gọi API"]
+   Request("Agent<br/>Xin token cho dịch vụ cần gọi")
+   Issue("Identity<br/>Kiểm tra và cấp token")
+   Submit("Agent<br/>Gửi yêu cầu kèm token")
+   Enforce("Dịch vụ nhận<br/>Kiểm tra scope và quyền trên dữ liệu")
+   Request --> Issue --> Submit --> Enforce
+ end
+
+ Grant -.->|"Quyền đã cấp"| Issue
+ Enforce --> End(( ))
+ Note["Ví dụ: Task API kiểm tra agent<br/>có phụ trách nhóm nhận việc không."]
+ Enforce -.- Note
+ classDef note fill:#3A3021,stroke:#F3C77C,stroke-dasharray:4 3,color:#FFFFFF
+ classDef marker fill:#C2D076,stroke:#C2D076
+ class Note note
+ class Start,End marker

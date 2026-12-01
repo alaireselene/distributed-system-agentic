@@ -1,0 +1,6 @@
+flowchart LR
+    C["Kiểm tra client"] --> P["Kiểm tra<br/>quyền được cấp"] --> J["Ký JWT<br/>RS256"]
+    K["Khóa riêng<br/>Chỉ Identity giữ"] --> J
+    K --> W["Khóa công khai<br/>Công bố qua JWKS"]
+    classDef private fill:#283321,stroke:#C2D076,stroke-width:3px,color:#FFFFFF
+    class K,J private

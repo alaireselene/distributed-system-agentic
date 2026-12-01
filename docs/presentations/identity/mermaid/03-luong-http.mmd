@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant A as Agent gọi
+    participant I as Identity
+    participant T as Task API
+    A->>I: POST /oauth/token
+    I-->>A: JWT dành cho Task API
+    A->>T: POST /tasks · Bearer JWT
+    opt Khi cần tải khóa
+        T->>I: GET JWKS
+        I-->>T: Tập khóa công khai
+    end
+    Note over I,T: Task API chọn khóa theo kid<br/>Xác minh JWT, rồi kiểm tra task:issue

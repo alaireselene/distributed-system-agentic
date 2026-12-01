@@ -1,0 +1,9 @@
+flowchart LR
+ A["Identity tạm ngừng"] --> I["Agent chưa xin được<br/>token mới"]
+ A --> Q["API nhận yêu cầu"]
+ Q -->|Có khóa phù hợp| Y["API kiểm tra bằng khóa đã lưu<br/>và chỉ nhận token còn hạn"]
+ Q -->|Thiếu khóa hoặc dữ liệu| N["API từ chối yêu cầu"]
+ classDef deny fill:#402625,stroke:#FF9F9A,color:#FFFFFF
+ classDef ok fill:#233420,stroke:#C2D076,color:#FFFFFF
+ class N deny
+ class Y ok

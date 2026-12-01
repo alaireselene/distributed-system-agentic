@@ -115,16 +115,22 @@ def create_task_api(validator: AccessTokenValidator) -> FastAPI:
             claims = validator.validate(token.strip())
         except KeyUnavailable:
             return JSONResponse({"error": "temporarily_unavailable"}, status_code=503)
-        except (jwt.PyJWTError, ValueError, TypeError, OverflowError):
+        except (jwt.PyJWTError, ValueError, TypeError, OverflowError) as error:
+            if isinstance(error, jwt.ExpiredSignatureError):
+                request.state.demo_detail = "Token đã hết hạn"
+            elif isinstance(error, jwt.InvalidAudienceError):
+                request.state.demo_detail = "Token dành cho API khác (sai audience)"
             return JSONResponse(
                 {"error": "invalid_token"}, status_code=401,
                 headers={"WWW-Authenticate": f'{challenge}, error="invalid_token"'},
             )
         if "task:issue" not in claims["scope"].split(" "):
+            request.state.demo_detail = f"{claims['sub']} · đã xác thực, thiếu task:issue"
             return JSONResponse(
                 {"error": "insufficient_scope"}, status_code=403,
                 headers={"WWW-Authenticate": f'{challenge}, error="insufficient_scope", scope="task:issue"'},
             )
+        request.state.demo_detail = f"{claims['sub']} · token hợp lệ, có task:issue"
         return {"status": "accepted", "actor": claims["sub"]}
 
     return app
