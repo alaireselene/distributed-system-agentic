@@ -12,6 +12,28 @@ Tài liệu này dành cho các nhóm xây dựng **Agent ứng dụng** (ngoài
    - Lúc bạn **gửi (`POST /send`)**, Broker soi token của bạn để bảo đảm bạn đúng là người ghi trong trường `from` (cấm mạo danh).
    - Lúc bạn **lấy tin (`GET /receive`)** hoặc **xác nhận (`POST /ack`)**, Broker soi token của bạn để bảo đảm chỉ bạn mới mở được hộp thư của mình.
 
+```mermaid
+sequenceDiagram
+  participant A as Agent A
+  participant R as Registry
+  participant I as Identity
+  participant K as Broker
+  participant B as Agent B
+
+  A->>R: Đăng ký Agent Card (join_token)
+  R-->>A: ownership_credential + client_secret (1 lần)
+  A->>I: POST /oauth/token (agent_id + client_secret)
+  I-->>A: JWT của A (hạn 300s)
+  A->>K: POST /send (Bearer JWT của A)
+  K->>K: Xác minh A, ghi nhận người gửi thật là A
+
+  B->>I: POST /oauth/token (agent_id + client_secret của B)
+  I-->>B: JWT của B (hạn 300s)
+  B->>K: GET /receive?agent_id=B (Bearer JWT của B)
+  K-->>B: Giao tin kèm người gửi đã xác minh (A)
+  B->>K: POST /messages/{message_id}/ack (Bearer JWT của B)
+```
+
 ---
 
 ## 2. Phân biệt 4 loại chìa khóa / token (tránh dùng nhầm)

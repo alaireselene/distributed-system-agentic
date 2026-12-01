@@ -6,15 +6,31 @@ Tài liệu này dành cho các nhóm vận hành hạ tầng dùng chung: **Reg
 
 Identity (`https://identity.truongson.dev`) làm nhiệm vụ **cấp tài khoản và phát hành JWT** (ký `RS256`). Các dịch vụ Infra **không** gọi lại Identity ở từng request nghiệp vụ; thay vào đó, mỗi dịch vụ tự tải khóa công khai tại `/.well-known/jwks.json` (cache `60` giây) và tự kiểm tra JWT tại chỗ.
 
-```text
-[Nhóm Agent] ──(join_token + agent_id)──▶ [Registry]
-                                              │  (1) Xin JWT (aud=identity, scope=identity:provision)
-                                              ▼
-                                          [Identity] ──(2) POST /clients → trả client_secret 1 lần
-                                              ▲
-[Nhóm Agent] ──(3) POST /oauth/token──────────┘  (đổi client_secret lấy JWT Broker, hạn 300s)
-      │
-      └──(4) Bearer JWT (aud=broker)──▶ [Broker] ──(verify tại chỗ bằng JWKS cache 60s)
+```mermaid
+sequenceDiagram
+  participant A as Nhóm Agent
+  participant R as Registry
+  participant I as Identity
+  participant B as Broker
+
+  A->>R: POST /v1/agents (join_token + agent_id)
+  R->>I: POST /oauth/token (scope identity:provision)
+  I-->>R: JWT (aud=identity)
+  R->>I: POST /clients {agent_id}
+  I-->>R: client_secret (trả 1 lần)
+  R-->>A: ownership_credential + client_secret
+
+  A->>I: POST /oauth/token (agent_id + client_secret)
+  I-->>A: JWT (aud=broker, hạn 300s)
+
+  opt Cache JWKS hết hạn (60s)
+    B->>I: GET /.well-known/jwks.json
+    I-->>B: Tập khóa công khai RS256
+  end
+
+  A->>B: POST /send · GET /receive · POST /ack (Bearer JWT)
+  B->>B: Verify chữ ký, aud, scope và sub
+  B-->>A: Trả kết quả
 ```
 
 ## 2. Thông số dùng chung trên staging
